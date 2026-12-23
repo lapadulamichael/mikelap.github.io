@@ -11,61 +11,74 @@
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <header class="site-header wrapper">
-    <a class="brand" href="index_FR.html">Michael Lapadula</a>
+    <a class="brand" href="index_FR.html">mikelap<span>.dev</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a class="section-link" href="#experience">Expérience</a>
       <a class="section-link" href="#projects">Projets sélectionnés</a>
+      <a class="section-link" href="#contact">Contact</a>
       <a class="language" href="index.html" lang="en" hreflang="en">EN</a>
     </nav>
   </header>
 
   <main id="main" class="wrapper">
     <div class="intro">
-      <div>
+      <div class="intro-main">
+        <p class="location">Grand Montréal, QC</p>
         <h1>Michael Lapadula</h1>
-        <p class="role">Développeur logiciel</p>
+        <p class="role">Développeur logiciel au Neuro, Université McGill.</p>
+        <p class="intro-copy">Je travaille sur des logiciels de recherche, principalement sur le développement backend, les bases de données relationnelles et les outils de gestion de données. Diplômé de l’UQAM en 2026, je m’intéresse également au développement d’applications web en dehors du domaine de la recherche clinique.</p>
+        <div class="links hero-links">
+          <a class="primary-link" href="CV_FR.pdf">CV <span>(mars 2026)</span></a>
+          <a href="https://github.com/lapadulamichael">GitHub</a>
+          <a href="https://www.linkedin.com/in/michael-lapadula-469a552a3/">LinkedIn</a>
+        </div>
       </div>
-      <img class="portrait" src="profile_pic.jpg" alt="Portrait de Michael Lapadula" width="116" height="116">
-      <p class="intro-copy">Je suis développeur logiciel dans la région du Grand Montréal. Je travaille au Neuro, où je contribue au développement de logiciels de recherche clinique, principalement dans les domaines du développement backend, des bases de données et de la gestion de données.</p>
-      <div class="links">
-        <a href="https://github.com/lapadulamichael">GitHub</a>
-        <a href="https://www.linkedin.com/in/michael-lapadula-469a552a3/">LinkedIn</a>
-        <a href="CV_FR.pdf">CV (mars 2026)</a>
-      </div>
+      <img class="portrait" src="profile_pic.jpg" alt="Portrait de Michael Lapadula" width="192" height="192">
     </div>
 
     <section id="experience" aria-labelledby="experience-title" class="section-layout">
       <h2 id="experience-title">Expérience</h2>
-      <div class="entry">
+      <div class="entry experience-entry">
         <div class="entry-heading">
-          <h3>Développeur de logiciels de recherche</h3>
+          <h3>Le Neuro · Université McGill</h3>
           <span class="date">Mai 2026 à aujourd’hui</span>
         </div>
-        <p class="subtitle">Le Neuro (Université McGill) · MCIN</p>
-        <p>Je contribue à LORIS, une plateforme libre de gestion de données de recherche, ainsi qu’aux logiciels utilisés dans des initiatives de recherche clinique. Mon travail comprend le développement de fonctionnalités et d’API, la maintenance de bases de données relationnelles, la création d’outils d’importation et d’exportation de données et la résolution de problèmes d’intégrité et de performance. Je participe également aux revues de code, aux tests de régression et aux mises en production.</p>
+        <p class="subtitle">Développeur de logiciels de recherche · MCIN</p>
+        <p>Je développe et maintiens LORIS, une plateforme de gestion de données de recherche, principalement pour le Consortium canadien en neurodégénérescence associée au vieillissement (CCNV).</p>
+        <ul class="responsibilities">
+          <li>Développer des fonctionnalités backend et frontend, des API REST et des améliorations aux bases de données.</li>
+          <li>Créer des outils d’importation, d’exportation et de validation des données de recherche, et résoudre des problèmes d’intégrité et de performance.</li>
+          <li>Effectuer des revues de code, tester les modifications, contribuer à LORIS et participer aux mises en production régulières.</li>
+        </ul>
         <p class="technologies">PHP · React · JavaScript · SQL · MariaDB/MySQL · Linux · Git</p>
-        <div class="links"><a href="https://github.com/aces/Loris">LORIS sur GitHub</a></div>
+        <div class="links"><a href="https://github.com/aces/Loris">LORIS sur GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title" class="section-layout">
+    <section id="projects" aria-labelledby="projects-title" class="project-section">
       <h2 id="projects-title">Projets sélectionnés</h2>
-      <div>
-        <article class="entry">
-          <h3>ClientHub</h3>
-          <p>Une plateforme web full-stack de gestion des clients et de communication conçue pour Northview, avec authentification, accès selon les rôles, mises à jour en temps réel et notifications.</p>
+      <div class="project-grid">
+        <article class="entry project">
+          <h3>ClientHub — Northview</h3>
+          <p>Une plateforme full-stack de gestion des comptes clients et de la documentation interne. Elle sert de canal de communication entre l’entreprise et ses clients, avec accès selon les rôles, mises à jour en temps réel et notifications.</p>
           <p class="technologies">TypeScript · React · Supabase · PostgreSQL</p>
         </article>
-        <article class="entry">
+        <article class="entry project">
           <h3>Groupe Construction DMR</h3>
-          <p>Un site web adaptatif présentant les services et les projets réalisés par l’entreprise, avec un formulaire de contact et de demande de soumission.</p>
+          <p>Un site web adaptatif de plusieurs pages pour une entreprise locale de construction et de carrelage, présentant ses services, ses projets, ses fournisseurs et un formulaire de demande de soumission.</p>
           <p class="technologies">HTML · CSS · JavaScript · Vercel</p>
-          <div class="links"><a href="https://www.groupedmr.com/">Visiter le site</a></div>
+          <div class="links"><a href="https://www.groupedmr.com/">Visiter le site <span aria-hidden="true">↗</span></a></div>
         </article>
-        <article class="entry">
-          <h3>Infractions municipales de Montréal</h3>
-          <p>Une application de gestion de données d’infractions municipales, avec importation planifiée et exportation en JSON et XML.</p>
-          <p class="technologies">Python · Flask · APScheduler · Render</p>
+        <article class="entry project">
+          <h3>Kover</h3>
+          <p>Une application en ligne de commande écrite en C pour modéliser des scènes de bâtiments et d’antennes, analyser la couverture du signal et optimiser le placement des antennes.</p>
+          <p class="technologies">C · Make · Bats</p>
+          <div class="links"><a href="https://github.com/lapadulamichael/kover1">Sprint 1</a><a href="https://github.com/lapadulamichael/kover2">Sprint 2</a><a href="https://github.com/lapadulamichael/kover3">Sprint 3</a></div>
+        </article>
+        <article class="entry project">
+          <h3>SoccerHub</h3>
+          <p>Une application web de gestion de ligues de soccer, de tournois et de réservations de terrains, avec une base de données relationnelle.</p>
+          <p class="technologies">FastAPI · PostgreSQL · Supabase · JavaScript</p>
         </article>
       </div>
     </section>
