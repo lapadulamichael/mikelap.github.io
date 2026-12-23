@@ -54,6 +54,9 @@ h3 { margin: 0; font-size: 19px; letter-spacing: -.022em; line-height: 1.4; font
 .entry .technologies { color: var(--secondary); font-size: 13px; margin: 15px 0 0; line-height: 1.5; }
 .entry .links { margin-top: 12px; }
 .project-section h2 { margin-bottom: 21px; }
+.project-group-title { margin: 0 0 14px; font-size: 16px; color: var(--secondary); font-weight: 600; letter-spacing: 0; }
+.project-grid + .project-group-title { margin-top: 30px; }
+.project h4 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.022em; line-height: 1.4; }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .project { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 22px; display: flex; flex-direction: column; }
 .project p:not(.technologies) { color: var(--secondary); max-width: 60ch; margin-bottom: 17px; }
