@@ -1,368 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Michael Lapadula • Portfolio</title>
-  <meta name="description" content="Portfolio of Michael Lapadula — Software Engineering student at UQAM. Projects, skills, and contact links." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0d11;
-      --panel: #11151c;
-      --muted: #a2a9b6;
-      --text: #e6eaf2;
-      --accent: #5cc8ff;
-      --accent-2: #9dffb0;
-      --ring: rgba(92, 200, 255, 0.45);
-      --maxw: 1080px;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text);
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { width: min(100%, var(--maxw)); margin-inline: auto; padding-inline: 24px; }
-
-    .hero {
-      position: relative; isolation: isolate; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.06);
-      background: linear-gradient(180deg, #18202c 0%, #121720 100%);
-    }
-    .cover {
-      height: 180px; border-radius: 0 0 16px 16px; 
-      background: radial-gradient(1200px 400px at 20% 0%, rgba(92, 200, 255, .20), transparent 55%),
-                  radial-gradient(800px 300px at 80% 10%, rgba(157, 255, 176, .18), transparent 60%),
-                  linear-gradient(180deg, #1a2431 0%, #141a24 100%);
-      box-shadow: inset 0 -1px 0 rgba(255,255,255,.06);
-    }
-    .profile-wrap { display: grid; grid-template-columns: 208px 1fr; gap: 16px; align-items: end; margin-top: -100px; }
-    .avatar {
-      width: 208px; height: 208px; border-radius: 50%; object-fit: cover; 
-      border: 3px solid #0f131a; outline: 3px solid var(--ring); background:#222;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-    }
-    .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .name { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; font-weight: 700; }
-    .title { color: var(--muted); margin-top: 4px; }
-    .meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; color: var(--muted); }
-    .pill { display:inline-flex; align-items:center; gap:8px; background: #0f131a; border:1px solid rgba(255,255,255,.08); padding:8px 12px; border-radius:999px; font-size: 14px; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-    .btn { display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#0f131a; color:var(--text); text-decoration:none; font-weight:600; }
-    .btn.primary { background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%); color:#0a0f15; border-color: transparent; }
-    .btn:hover { filter: brightness(1.05); }
-
-    section { padding-top: 36px; }
-    h2 { font-size: 22px; margin: 0 0 16px; }
-
-    .projects { display:grid; grid-template-columns: repeat( auto-fit, minmax(260px, 1fr) ); gap:16px; }
-    .card {
-      background: var(--panel);
-      border:1px solid rgba(255,255,255,.06);
-      border-radius:14px;
-      padding:18px;
-
-      display: flex;
-      flex-direction: column;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 18px; }
-    .stack { color: var(--muted); font-size: 14px; margin: 8px 0 12px; }
-    .links { display:flex; gap:12px; flex-wrap: wrap; }
-
-    .card .content {
-      flex: 1;
-    }
-
-    .card .footer {
-      margin-top: auto;
-    }
-
-    footer { padding: 30px 0 60px; color: var(--muted); text-align: center; }
-
-    @media (max-width: 520px){
-    .container {
-      margin-top: 0 !important; /* remove the big negative margin */
-    }
-  
-    .profile-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: -50px; /* just a small overlap with the cover */
-      text-align: center;
-    }
-  
-    .avatar {
-      width: 100px;
-      height: 100px;
-      margin-bottom: 12px;
-    }
-  
-    .name-row,
-    .title,
-    .meta,
-    .actions {
-      justify-content: center;
-    }
-  
-    .title {
-      font-size: 14px;
-      line-height: 1.4;
-      margin-top: 8px;
-    }
-    .cover {
-      height: 120px;
-    }
-  }
-
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .lang-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: #0f131a;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .lang-btn:hover {
-      filter: brightness(1.2);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Lapadula — Développeur logiciel</title>
+  <meta name="description" content="Michael Lapadula, développeur logiciel à Montréal. Expérience professionnelle, projets sélectionnés et coordonnées.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
 </head>
 <body>
-  <header class="hero">
-    <div class="cover"></div>
-    <a class="lang-btn" href="index.html" rel="noopener">EN</a>
-    <div class="container" style="margin-top:-84px;">
-      <div class="profile-wrap">
-        <img class="avatar" src="profile_pic.jpg" alt="Headshot of Michael Lapadula" />
-        <div>
-          <div class="name-row">
-            <div class="name">Michael Lapadula</div>
-          </div>
-          <div class="title">Étudiant en Génie Logiciel @ UQAM • Web, C/C++, Java, Programmation Fonctionnelle, Bases de données</div>
-          <div class="meta">
-            <!-- Row 1 -->
-            <div class="pill-row">
-              <span class="pill" title="Location">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.686-7-11a7 7 0 0 1 14 0c0 5.314-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
-                Grand Montreal, QC
-              </span>
-              <span class="pill" title="Education">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10L12 5l9 5-9 5-9-5Z" stroke="currentColor" stroke-width="1.5"/><path d="M7 12v4c0 1.657 2.686 3 6 3s6-1.343 6-3v-4" stroke="currentColor" stroke-width="1.5"/></svg>
-                UQAM — Bac. (Génie Logiciel)
-              </span>
-
-              <span class="pill" title="Languages">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                Bilingue - Français & Anglais
-              </span>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="#projects">Projets</a>
-            <a class="btn" href="mailto:mikelap123@icloud.com" rel="noopener">Email</a>
-            <a class="btn" href="https://www.linkedin.com/in/michael-lapadula-469a552a3/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://github.com/lapadulamichael" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href="CV_FR.pdf" target="_blank" rel="noopener">CV</a>
-          </div>
-        </div>
-      </div>
-    </div>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header wrapper">
+    <a class="brand" href="index_FR.html">Michael Lapadula</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="section-link" href="#experience">Expérience</a>
+      <a class="section-link" href="#projects">Projets sélectionnés</a>
+      <a class="language" href="index.html" lang="en" hreflang="en">EN</a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section id="about">
-      <h2>À Propos</h2>
-      <p>
-        Je suis un étudiant en troisième année en génie logiciel avec une bonne fondation en programmation orientée-objet (Java, C et C++),
-        développement web, structures de données, bases de données, programmation fonctionnelle et plus. Au cours des deux dernières années 
-        j'ai complété au dessus de 20 projets qui varient de programmes systèmes de bas niveau à des applications web complètes, deployables 
-        et basées sur une base de données.
-        <br><br>
-        Mon objectif est maintenant d'acquérir de l'expérience dans l'industrie à travers des stages oû je pourrai appliquer mes nouvelles 
-        connaissances. J'ai hâte de continuer d'apprendre et de pouvoir participer à créer des logiciels qualitatifs en équipe.
-        <h2>À la recherche d'une opportunité</h2>
-        <p>
-          Je suis actuellement à la <strong>recherche de stages professionnels ou de postes de niveau débutant</strong> dans des rôles liés 
-          aux technologies et aux logiciels. Je prévois <strong>terminer mon baccalauréat fin avril 2026</strong> et je souhaite commencer à 
-          travailler sur des problématiques concrètes, apprendre de nouvelles technologies et contribuer à des projets significatifs dès que possible.
-        </p>
-      </p>
+  <main id="main" class="wrapper">
+    <div class="intro">
+      <div>
+        <h1>Michael Lapadula</h1>
+        <p class="role">Développeur logiciel</p>
+      </div>
+      <img class="portrait" src="profile_pic.jpg" alt="Portrait de Michael Lapadula" width="116" height="116">
+      <p class="intro-copy">Je suis développeur logiciel dans la région du Grand Montréal. Je travaille au Neuro, où je contribue au développement de logiciels de recherche clinique, principalement dans les domaines du développement backend, des bases de données et de la gestion de données.</p>
+      <div class="links">
+        <a href="https://github.com/lapadulamichael">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-lapadula-469a552a3/">LinkedIn</a>
+        <a href="CV_FR.pdf">CV (mars 2026)</a>
+      </div>
+    </div>
+
+    <section id="experience" aria-labelledby="experience-title" class="section-layout">
+      <h2 id="experience-title">Expérience</h2>
+      <div class="entry">
+        <div class="entry-heading">
+          <h3>Développeur de logiciels de recherche</h3>
+          <span class="date">Mai 2026 à aujourd’hui</span>
+        </div>
+        <p class="subtitle">Le Neuro (Université McGill) · MCIN</p>
+        <p>Je contribue à LORIS, une plateforme libre de gestion de données de recherche, ainsi qu’aux logiciels utilisés dans des initiatives de recherche clinique. Mon travail comprend le développement de fonctionnalités et d’API, la maintenance de bases de données relationnelles, la création d’outils d’importation et d’exportation de données et la résolution de problèmes d’intégrité et de performance. Je participe également aux revues de code, aux tests de régression et aux mises en production.</p>
+        <p class="technologies">PHP · React · JavaScript · SQL · MariaDB/MySQL · Linux · Git</p>
+        <div class="links"><a href="https://github.com/aces/Loris">LORIS sur GitHub</a></div>
+      </div>
     </section>
 
-    <section id="projects">
-      <h2>Projets</h2>
-      <div class="projects">
-        <article class="card">
-          <div class="content">
-            <h3>ClientHub (50-100 clients actifs) - Northview</h3>
-            <p>Plateforme web full-stack pour gérer les clients, la documentation interne des comptes et plus encore. 
-              Sert de principal canal de communication entre l’entreprise et ses clients. Construite avec une authentification sécurisée, un 
-              accès basé sur les rôles, des mises à jour en temps réel et des notifications.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> TypeScript, React (Vite), Supabase (Postgres, Auth, Storage), Edge Functions, RLS policies</div>
-            <div class="links">
-              <a href="https://algoconnect.io/" target="_blank" rel="noopener"> Demo: test@test.com / DemoML!!</a>
-          </div>
+    <section id="projects" aria-labelledby="projects-title" class="section-layout">
+      <h2 id="projects-title">Projets sélectionnés</h2>
+      <div>
+        <article class="entry">
+          <h3>ClientHub</h3>
+          <p>Une plateforme web full-stack de gestion des clients et de communication conçue pour Northview, avec authentification, accès selon les rôles, mises à jour en temps réel et notifications.</p>
+          <p class="technologies">TypeScript · React · Supabase · PostgreSQL</p>
         </article>
-        <article class="card">
-          <div class="content">
-            <h3>Groupe Construction DMR — Site de compagnie</h3>
-            <p>Un site web moderne et multi-page conçu pour une entreprise locale de construction et de carrelage.
-              Il présente les services offerts, les projets réalisés, les fournisseurs ainsi qu'un formulaire de contact/soumission personnalisé.
-              Le site est conçu pour offrir une navigation claire et une expérience entièrement responsive.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> HTML, CSS, JavaScript, Vercel, Cloudflare DNS</div>
-            <div class="links">
-              <a href="https://www.groupedmr.com/" target="_blank" rel="noopener">Site</a>
-            </div>
-          </div>
+        <article class="entry">
+          <h3>Groupe Construction DMR</h3>
+          <p>Un site web adaptatif présentant les services et les projets réalisés par l’entreprise, avec un formulaire de contact et de demande de soumission.</p>
+          <p class="technologies">HTML · CSS · JavaScript · Vercel</p>
+          <div class="links"><a href="https://www.groupedmr.com/">Visiter le site</a></div>
         </article>
-        <article class="card">
-          <div class="content">
-            <h3>Kover app - Optimiseur de placement d'antennes</h3>
-            <p>Application en lignes de commande qui modélise une scène faites de bâtiments d'antennes, et 
-              fournit des outils pour analyser et mesurer la couverture du signal des éléments de la scène.            </p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> C, Make, Bats</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/kover1" target="_blank" rel="noopener">Sprint 1</a>
-              <a href="https://github.com/lapadulamichael/kover2" target="_blank" rel="noopener">Sprint 2</a>
-              <a href="https://github.com/lapadulamichael/kover3" target="_blank" rel="noopener">Sprint 3</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>SoundTracker - OCaml</h3>
-            <p>Séquenceur musical qui compile des compositions structurées en fichiers WAV à l'aide de synthèse fonctionnelle.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> OCaml</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/Functional-Programming/tree/main/SoundTracker" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>Validateur de Sudoku</h3>
-            <p>Validateur multi-thread de Sudoku.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> C, POSIX Threads</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/Sudoku_validator" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>Simulateur de transmission d'engrenages</h3>
-            <p>Simulateur basé sur la logique qui modélise la transmission du mouvement entre engrenages en Prolog.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> Prolog</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/Functional-Programming/tree/main/Gear_Transmission_Simulator" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>SoccerHub - Application web de gestion de terrains</h3>
-            <p>Application web qui gère des ligues de soccer, des tournois et des réservations.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> FastAPI, PostgreSQL (Supabase), JS/HTML/CSS</div>
-            <div class="links">
-              <a href="#" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>Implémentations de structures de données</h3>
-            <p>Implémentations en C++ de structures et d'algorithmes fondamentaux.</p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> C++, Make</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/Data-Structures-in-Cpp/tree/main/BigInt" target="_blank" rel="noopener">BigInt</a>
-              <a href="https://github.com/lapadulamichael/Data-Structures-in-Cpp/tree/main/AVLTree" target="_blank" rel="noopener">AVLTree</a>
-              <a href="https://github.com/lapadulamichael/Data-Structures-in-Cpp/tree/main/TreeMap" target="_blank" rel="noopener">TreeMap</a>
-              <a href="https://github.com/lapadulamichael/Data-Structures-in-Cpp/tree/main/Digraph" target="_blank" rel="noopener">Digraph</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>Formation - Validateur de formation</h3>
-            <p>Application Java en lignes de commande qui valide des déclarations de formation continue en JSON pour des ordres 
-              professionnels et génère des rapports. Les statistiques des déclarations peuvent être affichées ou rénitialisées. 
-              Ce projet a été fait en équipe de deux.
-            </p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> Java, Maven, Gson, Apache Commons IO, JUnit</div>
-            <div class="links">
-              <a href="https://gitlab.info.uqam.ca/bousselmi.mohamed_yassine/inf2050-a24-projet-equipe8" target="_blank" rel="noopener">GitLab</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="content">
-            <h3>Application web d'adoption d'animaux</h3>
-            <p>Application web en Flask qui permet d'afficher les animaux disponible à l'adoption ainsi que d'en ajouter d'autres. Inclut 
-              aussi une barre de recherche, la génération dynamique d'une page pour chaque animal et des validations frontend.
-            </p>
-          </div>
-          <div class="footer">
-            <div class="stack"><strong>Stack:</strong> Flask, SQLite, JS/HTML/CSS</div>
-            <div class="links">
-              <a href="https://github.com/lapadulamichael/animal-adoption-app" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
+        <article class="entry">
+          <h3>Infractions municipales de Montréal</h3>
+          <p>Une application de gestion de données d’infractions municipales, avec importation planifiée et exportation en JSON et XML.</p>
+          <p class="technologies">Python · Flask · APScheduler · Render</p>
         </article>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>
-        <strong>Email:</strong> <a href="mailto:mikelap123@icloud.com">mikelap123@icloud.com</a><br>
-        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/michael-lapadula-469a552a3/" target="_blank" rel="noopener">linkedin.com/in/michael-lapadula-469a552a3</a><br>
-        <strong>GitHub:</strong> <a href="https://github.com/lapadulamichael" target="_blank" rel="noopener">github.com/lapadulamichael</a>
-      </p>
+    <section id="education" aria-labelledby="education-title" class="section-layout">
+      <h2 id="education-title">Formation</h2>
+      <div class="entry">
+        <div class="entry-heading">
+          <h3>Université du Québec à Montréal (UQAM)</h3>
+          <span class="date">2026</span>
+        </div>
+        <p class="subtitle">Baccalauréat en informatique et génie logiciel</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title" class="section-layout">
+      <h2 id="contact-title">Contact</h2>
+      <div class="entry">
+        <p>Vous pouvez me joindre par courriel ou sur LinkedIn.</p>
+        <div class="links"><a href="mailto:mikelap123@icloud.com">mikelap123@icloud.com</a> <a href="https://www.linkedin.com/in/michael-lapadula-469a552a3/">LinkedIn</a></div>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container">© <span id="y"></span> Michael Lapadula</div>
-  </footer>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+  <footer class="wrapper"><span>© Michael Lapadula</span><span>Montréal, Québec, Canada</span></footer>
 </body>
 </html>
